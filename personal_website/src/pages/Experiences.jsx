@@ -6,12 +6,12 @@ function Experiences() {
     <div className="w-full">
       <header className="mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-white">Experiences</h1>
-        <p className="mt-2 text-lg text-slate-400">
+        <p className="mt-2 text-lg text-slate-300">
           Work, teaching, and the systems I've built.
         </p>
       </header>
       <section className="mt-16">
-        <p className="text-slate-400 mb-4">
+        <p className="text-slate-300 mb-4">
           Don't have time to look over everything? Check out my resume:
         </p>
         <a 
@@ -46,19 +46,19 @@ function Experiences() {
                         {item.title}
                       </h3>
                       {item.period && (
-                        <span className="text-sm text-slate-500 whitespace-nowrap">
+                        <span className="text-sm text-slate-400 whitespace-nowrap">
                           {item.period}
                         </span>
                       )}
                     </div>
                     {item.company && (
-                      <p className="text-sm text-slate-400">
+                      <p className="text-sm text-slate-300">
                         {item.company}
                       </p>
                     )}
                   </div>
                   
-                  <p className="text-slate-300 leading-relaxed mb-4">
+                  <p className="text-slate-200 leading-relaxed mb-4">
                     {item.description}
                   </p>
                   

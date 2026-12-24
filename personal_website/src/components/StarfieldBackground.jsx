@@ -117,7 +117,7 @@ export default function StarfieldBackground() {
         context.beginPath()
         context.lineCap = 'round'
         context.lineWidth = STAR_SIZE * star.z * scale
-        context.globalAlpha = 0.5 + 0.5 * Math.random()
+        context.globalAlpha = star.alpha
         context.strokeStyle = STAR_COLOR
 
         let tailX = velocity.x * 2
@@ -164,7 +164,6 @@ export default function StarfieldBackground() {
     function onTouchMove(e) {
       touchInput = true
       movePointer(e.touches[0].clientX, e.touches[0].clientY)
-      e.preventDefault()
     }
 
     function onMouseLeave() {
@@ -178,6 +177,8 @@ export default function StarfieldBackground() {
         x: 0,
         y: 0,
         z: STAR_MIN_SCALE + Math.random() * (1 - STAR_MIN_SCALE),
+        // Fixed per star: changing it every frame makes the stars flicker behind the text.
+        alpha: 0.5 + 0.5 * Math.random(),
       })
     }
 
@@ -186,7 +187,7 @@ export default function StarfieldBackground() {
 
     window.addEventListener('resize', resize)
     document.addEventListener('mousemove', onMouseMove)
-    document.addEventListener('touchmove', onTouchMove, { passive: false })
+    document.addEventListener('touchmove', onTouchMove, { passive: true })
     document.addEventListener('touchend', onMouseLeave)
     document.addEventListener('mouseleave', onMouseLeave)
 
@@ -216,7 +217,7 @@ export default function StarfieldBackground() {
     >
       <canvas
         ref={canvasRef}
-        className="fixed inset-0 h-full w-full"
+        className="starfield fixed inset-0 h-full w-full"
         style={{ display: 'block' }}
       />
     </div>

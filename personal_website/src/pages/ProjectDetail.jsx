@@ -20,17 +20,17 @@ function ProjectDetail() {
     <div className="w-full">
       <header className="mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-white">{project.title}</h1>
-        <p className="mt-2 text-lg text-slate-400">{project.preview}</p>
+        <p className="mt-2 text-lg text-slate-300">{project.preview}</p>
       </header>
 
       <section className="mb-8">
-        <p className="text-slate-300 leading-relaxed">{project.details}</p>
+        <p className="text-slate-200 leading-relaxed">{project.details}</p>
       </section>
 
       {project.tech && project.tech.length > 0 && (
         <section className="mb-8">
           <h2 className="text-2xl font-semibold text-white mb-2">Technologies</h2>
-          <ul className="list-disc list-inside text-slate-300">
+          <ul className="list-disc list-inside text-slate-200">
             {project.tech.map((t) => (
               <li key={t}>{t}</li>
             ))}

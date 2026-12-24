@@ -6,7 +6,7 @@ function Projects() {
     <div className="w-full">
       <header className="mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-white">Projects</h1>
-        <p className="mt-2 text-lg text-slate-400">
+        <p className="mt-2 text-lg text-slate-300">
           Things I've built — click any card for details.
         </p>
       </header>
@@ -25,7 +25,7 @@ function Projects() {
               </h3>
             </div>
 
-            <p className="text-slate-300 leading-relaxed mb-4">
+            <p className="text-slate-200 leading-relaxed mb-4">
               {project.preview}
             </p>
 
@@ -51,7 +51,7 @@ function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-sky-400 transition-colors"
+                    className="inline-flex items-center gap-1 text-sm text-slate-300 hover:text-sky-400 transition-colors"
                   >
                     {link.label}
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

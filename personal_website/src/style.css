@@ -6,3 +6,16 @@ body {
   height: 100%;
   overflow: hidden;
 }
+
+/* Fade the stars behind the text so it stays easy to read. */
+.starfield {
+  opacity: 0.25;
+}
+
+@media (min-width: 48rem) {
+  /* The text column starts after the 14rem sidebar and is 48rem wide. */
+  .starfield {
+    opacity: 1;
+    mask-image: linear-gradient(to right, #000 11rem, rgb(0 0 0 / 0.15) 15rem, rgb(0 0 0 / 0.15) 64rem, #000 72rem);
+  }
+}

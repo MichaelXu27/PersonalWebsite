@@ -1,4 +1,5 @@
-import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Routes, Route, NavLink, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import StarfieldBackground from './components/StarfieldBackground.jsx'
 import About from './pages/About.jsx'
 import Links from './pages/Links.jsx'
@@ -13,7 +14,29 @@ function NavLinkClasses({ isActive }) {
     }`
 }
 
+// <main> is the element that scrolls, and it stays mounted between pages, so its scroll
+// position has to be reset by hand. New pages open at the top; Back and Forward return
+// to where the visitor was.
+function usePageScroll() {
+  const mainRef = useRef(null)
+  const positions = useRef({})
+  const { key } = useLocation()
+  const navigationType = useNavigationType()
+
+  useLayoutEffect(() => {
+    mainRef.current.scrollTop = navigationType === 'POP' ? (positions.current[key] ?? 0) : 0
+  }, [key, navigationType])
+
+  const onScroll = (event) => {
+    positions.current[key] = event.currentTarget.scrollTop
+  }
+
+  return { ref: mainRef, onScroll }
+}
+
 function App() {
+  const pageScroll = usePageScroll()
+
   return (
     <>
       <StarfieldBackground />
@@ -43,20 +66,22 @@ function App() {
           </aside>
 
           {/* Main content, this is where i put the route pages */}
-          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-6 py-16 scrollbar-hide">
-            <Routes>
-              <Route path="/" element={<About />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/experiences" element={<Experiences />} />
-              <Route path="/projects/:projectId" element={<ProjectDetail />} />
-              <Route path="/hobbies" element={<Navigate to="/" replace />} />
-              {/* <Route path="/blogs" element={<Blogs />} /> */}
-              <Route path="/blogs" element={<Navigate to="/" replace />} />
-              <Route path="/links" element={<Links />} />
-            </Routes>
+          <main {...pageScroll} className="min-h-0 min-w-0 flex-1 overflow-y-auto px-6 py-16 scrollbar-hide">
+            <div className="max-w-3xl">
+              <Routes>
+                <Route path="/" element={<About />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/experiences" element={<Experiences />} />
+                <Route path="/projects/:projectId" element={<ProjectDetail />} />
+                <Route path="/hobbies" element={<Navigate to="/" replace />} />
+                {/* <Route path="/blogs" element={<Blogs />} /> */}
+                <Route path="/blogs" element={<Navigate to="/" replace />} />
+                <Route path="/links" element={<Links />} />
+              </Routes>
+            </div>
           </main>
         </div>
-        <footer className="px-6 py-4 text-center text-sm text-slate-500">
+        <footer className="px-6 py-4 text-center text-sm text-slate-400">
           <p>&copy; Made by Michael Xu</p>
         </footer>
       </div>
