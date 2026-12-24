@@ -3,19 +3,39 @@ import ResearchReport from '../assets/CSE_4106___Data_Science_for_Complex_Networ
 
 const projects = [
   {
+    id: '09',
+    category: 'webdev',
+    title: 'GitHub Issue Monitor',
+    preview: 'Tracks new GitHub issues and adds more workers when it gets busy.',
+    details: 'A system that checks GitHub for new issues every 30 seconds and adds more workers when messages pile up. Built by a 4-person team. I set up the first version of Kafka and the service that checks GitHub, and built a Go load-testing tool that sends 12,000 Kafka messages in 30 seconds. With it, I showed the system could clear a backlog of 10,000+ messages in about 2 minutes by growing from 1 to 6 workers. Teammates built the React pages and the Grafana monitoring dashboard.',
+    image: null,
+    tech: ['Go', 'Kafka', 'Kubernetes', 'PostgreSQL', 'React', 'Grafana'],
+    links: [],
+  },
+  {
     id: '07',
     category: 'webdev',
     title: 'Workout Coach',
-    preview: 'Real-time AI workout form coach — HackWashU 2026 finalist.',
-    details: 'A real-time AI workout coach that delivers rep counting and live form feedback by integrating a YOLOv8 pose-estimation model directly into a Next.js frontend, enabling frame-by-frame quality analysis with no backend roundtrips. Uses multi-persona LLM routing with configurable prompt tuning to reduce irrelevant suggestions and personalize sessions, and persists workout history and session state in a normalized Supabase schema, deployed end-to-end on Vercel. Finalist at HackWashU 2026 and the Mayfield AI Garage Pitch, selected from 50+ competing teams.',
+    preview: 'Counts your reps live from your webcam. Finalist at HackWashU 2026 and Mayfield AI Garage Pitch.',
+    details: 'A TypeScript web app that streams webcam video to a Python server, which tracks body position with a YOLOv8 pose model and counts reps live for four exercises. Workout history is saved in a Supabase database and used with an LLM to suggest workouts, with five coach personalities to choose from. Finalist at HackWashU 2026 and the Mayfield AI Garage Pitch, selected from 50+ competing teams.',
     image: null,
-    tech: ['React', 'Next.js', 'TypeScript', 'Supabase', 'YOLOv8', 'Vercel'],
+    tech: ['React', 'Next.js', 'TypeScript', 'Python', 'WebSockets', 'Supabase', 'YOLOv8'],
     links: [
       {
         label: 'GitHub',
         url: 'https://github.com/MichaelXu27/WorkoutCoach'
       }
     ],
+  },
+  {
+    id: '08',
+    category: 'ai',
+    title: 'Warehouse Planner',
+    preview: 'Plans paths for warehouse robots and takes instructions in plain English.',
+    details: 'A project on finding paths for many robots sharing one warehouse, built by a 3-person team on top of the open-source LSMART simulator. I fixed a traffic jam that froze simulations of 50 robots, raising completed test runs from 22 to 24 of 24. I also built a tool that uses an LLM to turn plain-English requests into rules for the robots, checking each rule before it is applied to the live simulation.',
+    image: null,
+    tech: ['Python', 'C++', 'Ollama', 'LiteLLM'],
+    links: [],
   },
   {
     id: '06',
@@ -29,40 +49,6 @@ const projects = [
       {
         label: 'GitHub',
         url: 'https://github.com/MichaelXu27/jobApplicationTracker'
-      }
-    ],
-  },
-  {
-    id: '01',
-    category: 'webdev',
-    title: 'Personal Website',
-    preview: 'A responsive portfolio built with React.',
-    details: 'My personal website built with React and Tailwind CSS that your currently looking at.',
-    image: null,
-    tech: ['React', 'Tailwind CSS'],
-    links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/MichaelXu27/PersonalWebsite'
-      }
-    ],
-  },
-  {
-    id: '02',
-    category: 'webdev',
-    title: 'Cover Letter Generator',
-    preview: 'ChatGPT-based cover letter generator.',
-    details: 'Quick little app I made using the Open AI API to assist in speeding up the job application process. Feel free to check the website below or clone the github yourself. Only requirement is an Open API key.',
-    image: CoverLetterGeneratorPreview,
-    tech: ['Python', 'OpenAI API', "Streamlit", "SQLite"],
-    links: [
-      {
-        label: 'Streamlit Website',
-        url: 'https://coverlettergenerator-6wmycaewas4wrhdyv5wiju.streamlit.app/'
-      },
-      {
-        label: 'GitHub',
-        url: 'https://github.com/MichaelXu27/Cover_Letter_Generator'
       }
     ],
   },
@@ -86,21 +72,6 @@ const projects = [
     ],
   },
   {
-    id: '05',
-    category: 'tools',
-    title: 'Coach Pass Generator',
-    preview: 'Automated credential document generator for US Junior Nationals.',
-    details: 'A Python automation script I built for the 2024 and 2025 US Junior National Championships to batch-generate personalized coaching credential passes. Reads coach data (name, USAB ID, membership status, background check, SafeSport certification) from a CSV, merges it into a Word template, automatically finds and inserts each coach\'s photo, and outputs individualized .docx files — processing 213 coach records in a single run.',
-    image: null,
-    tech: ['Python', 'pandas', 'docxtpl'],
-    links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/MichaelXu27/CoachPassGenerator'
-      }
-    ],
-  },
-  {
     id: '04',
     category: 'gamedev',
     title: 'Cat vs Environment',
@@ -116,6 +87,55 @@ const projects = [
       {
         label: 'GitHub',
         url: 'https://github.com/MichaelXu27/Cat_vs_Environment'
+      }
+    ],
+  },
+  {
+    id: '05',
+    category: 'tools',
+    title: 'Coach Pass Generator',
+    preview: 'Automated credential document generator for US Junior Nationals.',
+    details: 'A Python automation script I built for the 2024 and 2025 US Junior National Championships to batch-generate personalized coaching credential passes. Reads coach data (name, USAB ID, membership status, background check, SafeSport certification) from a CSV, merges it into a Word template, automatically finds and inserts each coach\'s photo, and outputs individualized .docx files — processing 213 coach records in a single run.',
+    image: null,
+    tech: ['Python', 'pandas', 'docxtpl'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/MichaelXu27/CoachPassGenerator'
+      }
+    ],
+  },
+  {
+    id: '02',
+    category: 'webdev',
+    title: 'Cover Letter Generator',
+    preview: 'ChatGPT-based cover letter generator.',
+    details: 'Quick little app I made using the Open AI API to assist in speeding up the job application process. Feel free to check the website below or clone the github yourself. Only requirement is an Open API key.',
+    image: CoverLetterGeneratorPreview,
+    tech: ['Python', 'OpenAI API', "Streamlit", "SQLite"],
+    links: [
+      {
+        label: 'Streamlit Website',
+        url: 'https://coverlettergenerator-6wmycaewas4wrhdyv5wiju.streamlit.app/'
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/MichaelXu27/Cover_Letter_Generator'
+      }
+    ],
+  },
+  {
+    id: '01',
+    category: 'webdev',
+    title: 'Personal Website',
+    preview: 'A responsive portfolio built with React.',
+    details: 'My personal website built with React and Tailwind CSS that you\'re currently looking at.',
+    image: null,
+    tech: ['React', 'Tailwind CSS'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/MichaelXu27/PersonalWebsite'
       }
     ],
   },

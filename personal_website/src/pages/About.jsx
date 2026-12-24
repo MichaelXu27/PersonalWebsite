@@ -12,12 +12,12 @@ function About() {
       </header>
       <section className="mb-10">
         <p className="text-slate-400 leading-relaxed">
-          Hello! My name is Michael, and I'm a rising senior at Washington University in St. Louis, where I'm in a 3+1 accelerated program — finishing my undergrad in three years and a master's in one — putting me on track for an M.S. in Computer Science by May 2027, with minors in Human-Computer Interaction and Electrical Engineering. I enjoy working on scalable backend systems as well as hands-on projects in game development and web applications. I am particularly interested in AI and how it is being used both in the workforce and in daily life, from optimizing business processes to enhancing the way people interact with technology. I'm excited to continue exploring opportunities where I can apply these interests to create meaningful and impactful solutions.
+          I'm in a 3+1 program: I finished my undergraduate coursework in three years and I'm spending the fourth on a master's. I'll graduate in May 2027 with a B.S. and M.S. in Computer Science, plus minors in Human-Computer Interaction and Electrical Engineering. I like building full-stack web apps and the backend systems behind them, and I'm interested in how AI can be useful in everyday work.
         </p>
       </section>
       <section className="mb-10">
         <p className="text-slate-400 leading-relaxed">
-          This summer you can find me at Zocdoc in Soho, NY! I'm loving the fast-paced environment and diving into the world of health tech. I'm going to continue grinding leetcode and building cool projects on the side. Stay tuned for more updates! I'm also currently looking for full-time roles for after I graduate.
+          Last summer I was a software engineer intern at Zocdoc in New York, where I built a feature that helps healthcare providers fix failed payments. Now I'm back in St. Louis finishing my master's and working on the website and robot vision for WashU's robotics team, Ursaworks. I'm looking for full-time software engineering roles starting after I graduate.
         </p>
       </section>
       <section className="mb-10">
